@@ -1,7 +1,3 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=venom&color=B2DAF7&height=300&section=header&text=BeakJi&fontSize=90&fontColor=303030" />
-</div>
-
 # Enterprise Network Infrastructure Lab
 
 > Cisco Packet Tracer를 활용하여 가상의 기업 네트워크를 설계하고 구축하는 개인 프로젝트입니다.
