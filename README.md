@@ -17,7 +17,7 @@
 
 각 네트워크의 예상 단말 수를 기반으로 `192.168.10.0/24` 주소 공간에 VLSM을 적용하여 서브넷 설계
 
-(자세한 주소 설계는 [`docs/ip-addressing.md`](docs/ip-addressing.md)참고합니다)
+(자세한 주소 설계는 [`docs/ip-addressing.md`](docs/ip-addressing.md) 참고)
 
 ## Implementation
 
