@@ -1,6 +1,7 @@
 # Enterprise Network Infrastructure Lab
 
 > Cisco Packet Tracer를 활용하여 가상의 기업 네트워크를 설계하고 구축하는 개인 프로젝트
+
 > 목표: 요구사항을 기반으로 IP 주소를 설계하고, 네트워크를 단계적으로 구축한 뒤 장애 상황을 직접 진단하고 해결
 
 ## Project Scenario
