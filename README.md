@@ -25,8 +25,23 @@ Cisco Packet Tracer 기반 기업 네트워크 설계 및 구축 프로젝트
 - 네트워크별 예상 단말 수를 고려한 VLSM 기반 서브넷 설계
 
 상세 IP 주소 할당 내역: docs/ip-addressing.md
+
 자세한 구축 과정: docs/vlan-routing.md
+
 장애 분석 및 해결 과정: docs/troubleshooting.md
+
+[DHCP Configuration & Troubleshooting]
+
+- VLAN별 DHCP Pool 구성 및 IP 자동 할당
+
+- DHCP Pool 누락 및 Default Gateway 설정 오류에 대한 장애 분석·복구
+
+상세 실습 내용:
+
+- docs/dhcp.md
+
+- docs/dhcp-troubleshooting.md
+
 
 ## 사용기술
 
