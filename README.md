@@ -74,5 +74,6 @@ lab-enterprise-network/
 ├── configs/
 ├── docs/
 └── troubleshooting/
+```
 
 ![Network Topology](images/hq-br-topology.png)
