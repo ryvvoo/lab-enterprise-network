@@ -4,7 +4,7 @@
 
 의도적으로 DHCP 설정 장애를 발생시키고, 장애 증상 확인부터 원인 분석, 설정 복구 및 정상 동작 검증까지의 장애 대응 절차 실습
 
-## 2. Case 1 — Missing DHCP Pool
+## 2. Case 1 - Missing DHCP Pool
 
 ### 장애 발생
 
@@ -66,7 +66,7 @@ DHCP Pool 재생성 후 단말의 IP 재할당 및 Ping 테스트 수행
 - 정상적인 Subnet Mask 및 Default Gateway 할당
 - 네트워크 통신 복구
 
-## 3. Case 2 — Incorrect Default Gateway
+## 3. Case 2 - Incorrect Default Gateway
 
 ### 장애 발생
 
