@@ -82,5 +82,3 @@
 - Route Summarization 및 Longest Prefix Match
 - 장비 설정과 실제 라우팅 테이블의 차이
 - 단계적 네트워크 장애 원인 분석 및 복구
-
-![HQ, BR Network Topology]("C:\Users\y0108\OneDrive\Pictures\hq-br-topology.png")
