@@ -1,79 +1,97 @@
 # Enterprise Network Infrastructure Lab
 
 ## 프로젝트 개요
-Cisco Packet Tracer 기반 기업 네트워크 설계 및 구축 프로젝트
+
+Cisco Packet Tracer 기반 기업 네트워크 설계·구축 및 장애 대응 프로젝트
+
+본사와 지사로 구성된 가상의 기업 네트워크 환경을 구축하고, 부서별 네트워크 분리, IP 주소 설계, 라우팅, 접근 제어 및 네트워크 장애 분석·복구를 실습
+
+## Network Topology
+
+![Network Topology](images/hq-br-topology.png)
 
 ## 프로젝트 목표
-- 부서별 VLAN 분리 및 네트워크 구축
-- IP 주소 할당 및 서브넷 설계
-- OSPF 기반 동적 라우팅 구현
-- ACL 기반 접근 제어
-- 네트워크 장애 분석 및 트러블슈팅
 
+- VLSM 기반 IP 주소 설계 및 효율적인 주소 공간 할당
+- 부서별 VLAN 분리 및 Inter-VLAN Routing 구성
+- DHCP 기반 IP 주소 자동 할당
+- 본사 및 지사 간 Static Routing 및 OSPF 기반 Dynamic Routing 구현
+- NAT/PAT 기반 외부 네트워크 연결
+- ACL 기반 네트워크 접근 제어
+- DNS 및 서버 서비스 구성
+- 네트워크 장애 재현, 원인 분석 및 복구
 
-[네트워크 구분]
+## 네트워크 구성
 
-- Development
-- Sales
-- Administration
-- Server
+| 구분 | VLAN | 네트워크 주소 |
+|---|---|---|
+| HQ - Development | 10 | 192.168.10.0/26 |
+| HQ - Sales | 20 | 192.168.10.64/27 |
+| HQ - Administration | 30 | 192.168.10.96/28 |
+| HQ - Server | 40 | 192.168.10.112/28 |
+| Branch Office | - | 192.168.20.0/24 |
+| Inter-Router Link | - | 10.0.0.0/30 |
 
-[IP 주소 설계]
+## 프로젝트 진행 현황
 
-- 192.168.10.0/24 주소 공간 사용
+- [x] IP Addressing & Subnetting
+- [x] VLAN & Trunk Configuration
+- [x] Inter-VLAN Routing
+- [x] DHCP Configuration
+- [x] Static Routing & Route Summarization
+- [ ] OSPF Dynamic Routing
+- [ ] NAT/PAT
+- [ ] ACL
+- [ ] DNS & Server Configuration
+- [ ] Integrated Network Troubleshooting
 
-- 네트워크별 예상 단말 수를 고려한 VLSM 기반 서브넷 설계
+## 구축 및 실습 내용
 
-상세 IP 주소 할당 내역: docs/ip-addressing.md
+### 1. IP Addressing & Subnetting
 
-자세한 구축 과정: docs/vlan-routing.md
+- 192.168.10.0/24 주소 공간 기반 본사 네트워크 설계
+- 부서별 예상 단말 수를 고려한 VLSM 기반 서브넷 분할
+- 본사·지사 및 라우터 간 연결 네트워크 주소 설계
 
-장애 분석 및 해결 과정: docs/troubleshooting.md
+상세 설계 내용: [docs/ip-addressing.md](docs/ip-addressing.md)
 
-###DHCP Configuration & Troubleshooting
+### 2. VLAN & Inter-VLAN Routing
 
-- VLAN별 DHCP Pool 구성 및 IP 자동 할당
+- 부서별 VLAN 구성 및 Access Port 할당
+- IEEE 802.1Q 기반 Trunk 설정
+- Router-on-a-Stick 기반 Inter-VLAN Routing 구성
+- 동일 VLAN 및 서로 다른 VLAN 간 통신 검증
+- Default Gateway 설정 누락에 따른 통신 장애 분석 및 복구
 
+상세 구축 과정: [docs/vlan-routing.md](docs/vlan-routing.md)
+
+장애 분석 및 해결 과정: [docs/troubleshooting.md](docs/troubleshooting.md)
+
+### 3. DHCP Configuration & Troubleshooting
+
+- VLAN별 DHCP Pool 구성 및 IP 주소 자동 할당
+- DHCP를 통한 Subnet Mask 및 Default Gateway 정보 할당
 - DHCP Pool 누락 및 Default Gateway 설정 오류에 대한 장애 분석·복구
 
-상세 실습 내용:
+상세 실습 내용: [docs/dhcp.md](docs/dhcp.md)
 
-- [docs/dhcp.md](docs/dhcp.md)
+장애 분석 및 해결 과정: [docs/dhcp-troubleshooting.md](docs/dhcp-troubleshooting.md)
 
-- [docs/dhcp-troubleshooting.md](docs/dhcp-troubleshooting.md)
-
-### Static Routing
+### 4. Static Routing & Route Summarization
 
 - 본사 및 지사 네트워크 간 정적 라우팅 구성
-
-- Route Summarization을 통한 정적 경로 수 감소
-
-- 응답 경로 누락 및 Next Hop 오류에 대한 장애 분석과 복구
+- 라우팅 테이블 분석 및 양방향 통신 검증
+- Route Summarization을 통한 BR-R1의 정적 경로 수 감소 (4개 → 1개)
+- Longest Prefix Match 기반 경로 선택 원리 확인
+- 응답 경로 누락 및 Next Hop 오류에 대한 장애 분석·복구
+- Simulation Mode를 활용한 패킷 전달 및 폐기 과정 분석
 
 상세 실습 내용: [docs/static-routing.md](docs/static-routing.md)
 
+## 주요 실습 결과
 
-## 사용기술
-
-- VLAN/Trunk
-- Inter-VLAN Routing
-- DHCP
-- Static Routing
-- OSPF
-- NAT/PAT
-- ACL
-- DNS and Server
-- Network Troubleshooting
-
-## Repository Structure
-
-```text
-lab-enterprise-network/
-├── README.md
-├── packet-tracer/
-├── configs/
-├── docs/
-└── troubleshooting/
-```
-
-![Network Topology](images/hq-br-topology.png)
+- VLAN 기반 부서별 네트워크 분리 및 부서 간 통신 구현
+- DHCP 기반 단말 IP 주소 자동 할당 구현
+- Static Routing 기반 본사·지사 간 양방향 통신 구현
+- Route Summarization 적용을 통한 BR-R1의 정적 경로 수 75% 감소
+- 네트워크 설정 오류 및 경로 누락에 대한 장애 재현·분석·복구
