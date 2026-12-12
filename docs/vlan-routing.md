@@ -162,7 +162,7 @@ show mac address-table
 
 ICMP ping 테스트를 통해 VLAN 간 통신 가능 여부 검증
 
-## 7. 구축 결과
+## 7. 실습 결과
 
 - IEEE 802.1Q 기반 Trunk 구성 완료
 - Router-on-a-Stick 기반 Inter-VLAN Routing 구현
