@@ -4,7 +4,7 @@
 
 의도적으로 DHCP 설정 장애를 발생시키고, 장애 증상 확인부터 원인 분석, 설정 복구 및 정상 동작 검증까지의 장애 대응 절차 실습
 
-## 2. Case 1 - Missing DHCP Pool
+## 2. Case 1 - DHCP Pool 누락
 
 ### 장애 발생
 
@@ -45,9 +45,7 @@ show ip dhcp binding
 ```
 
 - 라우터 인터페이스 상태 및 라우팅 테이블 점검
-
 - 다른 VLAN의 DHCP 할당 여부 비교를 통한 장애 범위 파악
-
 - DEVELOPMENT DHCP Pool 누락 확인
 
 ### 장애 복구
@@ -66,7 +64,7 @@ DHCP Pool 재생성 후 단말의 IP 재할당 및 Ping 테스트 수행
 - 정상적인 Subnet Mask 및 Default Gateway 할당
 - 네트워크 통신 복구
 
-## 3. Case 2 - Incorrect Default Gateway
+## 3. Case 2 - Default Gateway 설정 오류
 
 ### 장애 발생
 
@@ -134,10 +132,10 @@ ip dhcp pool DEVELOPMENT
 | Inter-VLAN 통신 | 실패 | 실패 |
 | 해결 방법 | DHCP Pool 재생성 | Gateway 설정 수정 |
 
-## 5. Lessons Learned
+## 5. 학습 내용
 
-- APIPA 주소를 통해 DHCP 주소 할당 실패 가능성을 파악할 수 있다.
-- DHCP 할당 성공 여부와 실제 네트워크 통신 가능 여부는 별도로 검증해야 한다.
-- 동일 VLAN과 다른 VLAN 간 통신 결과를 비교하여 장애 범위를 좁힐 수 있다.
-- 인터페이스 상태, 라우팅 테이블, DHCP Pool 및 Binding 정보를 활용하여 장애 원인을 분석할 수 있다.
-- 장애 발생 후 설정 복구뿐만 아니라 IP 재할당 및 통신 검증까지 수행해야 한다.
+- APIPA 주소(169.254.x.x)를 통한 DHCP 주소 할당 실패 가능성 파악
+- DHCP 주소 할당 성공 여부와 실제 네트워크 통신 가능 여부의 개별 검증
+- 동일 VLAN 및 서로 다른 VLAN 간 통신 결과 비교를 통한 장애 범위 축소
+- 인터페이스 상태, 라우팅 테이블, DHCP Pool 및 Binding 정보를 활용한 단계적 장애 원인 분석
+- 설정 복구 후 IP 주소 재할당 및 네트워크 통신 검증의 중요성
