@@ -30,7 +30,7 @@ Cisco Packet Tracer 기반 기업 네트워크 설계 및 구축 프로젝트
 
 장애 분석 및 해결 과정: docs/troubleshooting.md
 
-[DHCP Configuration & Troubleshooting]
+###DHCP Configuration & Troubleshooting
 
 - VLAN별 DHCP Pool 구성 및 IP 자동 할당
 
@@ -38,9 +38,19 @@ Cisco Packet Tracer 기반 기업 네트워크 설계 및 구축 프로젝트
 
 상세 실습 내용:
 
-- docs/dhcp.md
+- [docs/dhcp.md](docs/dhcp.md)
 
-- docs/dhcp-troubleshooting.md
+- [docs/dhcp-troubleshooting.md](docs/dhcp-troubleshooting.md)
+
+### Static Routing
+
+- 본사 및 지사 네트워크 간 정적 라우팅 구성
+
+- Route Summarization을 통한 정적 경로 수 감소
+
+- 응답 경로 누락 및 Next Hop 오류에 대한 장애 분석과 복구
+
+상세 실습 내용: [docs/static-routing.md](docs/static-routing.md)
 
 
 ## 사용기술
