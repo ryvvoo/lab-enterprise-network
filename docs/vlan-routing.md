@@ -1,6 +1,6 @@
 # VLAN 및 Inter-VLAN Routing 구축
 
-## 1. 구축 목적
+## 1. 실습 목적
 
 - VLAN을 통한 부서별 네트워크 분리
 - Trunk를 이용한 복수 VLAN 트래픽 전달
@@ -74,7 +74,7 @@ exit
 
 ## 5. 설정 검증
 
-### 5.1 Trunk 상태 확인
+### 1) Trunk 상태 확인
 
 ```shell
 show interfaces trunk
@@ -90,7 +90,7 @@ show interfaces trunk
 
 모든 대상 VLAN의 Trunk 전달 상태 정상 확인
 
-### 5.2 라우터 인터페이스 확인
+### 2) 라우터 인터페이스 확인
 
 ```shell
 show ip interface brief
@@ -106,7 +106,7 @@ show ip interface brief
 
 물리적 인터페이스 및 4개 Sub-interface의 정상 동작 확인
 
-### 5.3 Routing Table 확인
+### 3) Routing Table 확인
 
 ```shell
 show ip route
@@ -121,7 +121,7 @@ show ip route
 
 4개 서브넷의 Connected Route 및 각 인터페이스의 Local Route 등록 확인
 
-### 5.4 ARP Table 확인
+### 4) ARP Table 확인
 
 ```shell
 show ip arp
@@ -134,7 +134,7 @@ show ip arp
 
 VLAN 간 통신 과정에서 라우터의 단말별 IP-MAC 매핑 정보 학습 확인
 
-### 5.5 MAC Address Table 확인
+### 5) MAC Address Table 확인
 
 ```shell
 show mac address-table
