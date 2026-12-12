@@ -44,10 +44,10 @@
 - 서로 다른 VLAN의 Default Gateway 및 단말 간 통신 복구
 - Inter-VLAN Routing 정상 동작 확인
 
-### 6. Lessons Learned
+### 6. 학습 내용
 
-- 단말 IP 설정 시 IP Address, Subnet Mask, Default Gateway를 함께 검증해야 한다.
-- 동일 서브넷 내 통신과 다른 서브넷 간 통신을 구분하여 테스트해야 한다.
-- 네트워크 장비와 단말의 설정을 단계적으로 점검하여 장애 범위를 좁힐 수 있다.
-- Default Gateway로의 ping 성공만으로는 단말의 Gateway 설정이 정상인지 판단할 수 없다.
-- DHCP를 도입하여 수동 IP 주소 설정 과정에서 발생할 수 있는 오류를 줄일 수 있다.
+- 단말 IP 설정 시 IP Address, Subnet Mask, Default Gateway 검증 필요
+- 동일 서브넷 내 통신과 서로 다른 서브넷 간 통신의 구분 검증
+- 네트워크 장비 및 단말 설정의 단계적 점검을 통한 장애 범위 축소
+- Default Gateway로의 ping 성공 여부와 실제 Gateway 설정 정상 여부의 개별 검증
+- DHCP 도입을 통한 수동 IP 주소 설정 오류 감소
