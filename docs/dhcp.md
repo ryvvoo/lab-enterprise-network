@@ -9,7 +9,7 @@
 
 ## 2. DHCP 주소 할당 설계
 
-HQ-R1을 DHCP 서버로 구성하고 부서별 네트워크에 독립적인 DHCP Pool을 생성하였다.
+HQ-R1을 DHCP 서버로 구성하고 부서별 네트워크에 독립적인 DHCP Pool 생성
 
 | VLAN | Department | Network | Gateway | DHCP Range |
 |---|---|---|---|---|
@@ -18,11 +18,10 @@ HQ-R1을 DHCP 서버로 구성하고 부서별 네트워크에 독립적인 DHCP
 | 30 | Administration | 192.168.10.96/28 | 192.168.10.97 | 192.168.10.102~110 |
 | 40 | Server | 192.168.10.112/28 | 192.168.10.113 | Static IP |
 
-각 직원용 네트워크의 첫 5개 호스트 주소는 Gateway 및 향후 고정 IP 할당을 위해 DHCP 할당 대상에서 제외하였다.
+- Gateway 및 향후 고정 IP 할당을 위해 직원용 네트워크별 첫 5개 호스트 주소를 DHCP 할당 대상에서 제외
+- 안정적인 서버 서비스 접근을 위한 기존 Static IP 유지
 
-서버는 안정적인 서비스 접근을 위해 기존 Static IP를 유지하였다.
-
-## 3. DHCP Configuration
+## 3. DHCP 구성
 
 ### Excluded Address
 
@@ -48,9 +47,9 @@ ip dhcp pool ADMIN
  default-router 192.168.10.97
 ```
 
-## 4. DHCP Verification
+## 4. DHCP 동작 검증
 
-DHCP 설정 및 IP 임대 현황을 확인하였다.
+DHCP 할당 현황 확인
 
 ```
 show ip dhcp pool
@@ -65,7 +64,7 @@ show ip dhcp binding
 
 직원용 PC 5대에 각 VLAN의 네트워크 범위에 해당하는 IP 주소, Subnet Mask 및 Default Gateway가 정상적으로 할당됨을 확인하였다.
 
-### Connectivity Test
+### 네트워크 통신 검증
 
 | 테스트 항목 | 결과 |
 |---|---|
@@ -74,9 +73,9 @@ show ip dhcp binding
 | 서로 다른 VLAN 간 통신 | PASS |
 | 직원용 PC → Server | PASS |
 
-## 5. DHCP Packet Analysis
+## 5. DHCP 패킷 분석
 
-Packet Tracer의 Simulation Mode에서 DEV-PC1의 IP 주소 반환 및 재할당 과정을 관찰하였다.
+Packet Tracer의 Simulation Mode를 활용한 DEV-PC1의 IP 주소 반환 및 재할당 과정 분석
 
 ```
 ipconfig /release
@@ -103,11 +102,13 @@ DHCP의 기본 주소 할당 절차
 | DHCP | Your Client Address | 192.168.10.6 |
 | DHCP | Client Hardware Address | 00E0.A32B.134D |
 
-브로드캐스트 패킷이 동일 VLAN 내 단말에 전달되는 것을 확인하였다. DHCP 응답 내부에는 대상 클라이언트를 식별하기 위한 정보가 포함되어 있으며, 해당 요청과 관련 없는 단말은 응답을 처리하지 않는다.
+- 브로드캐스트 방식의 DHCP 응답 패킷 전달 확인
+- 동일 VLAN 내 브로드캐스트 패킷 전달 범위 확인
+- DHCP 응답 패킷 내 대상 클라이언트 식별 정보 확인
+- 해당 DHCP 요청과 관련 없는 단말에서 응답 무시
+- VLAN 기반 브로드캐스트 도메인 분리 및 DHCP 클라이언트 식별 원리 확인
 
-이를 통해 VLAN의 브로드캐스트 도메인 분리와 DHCP 클라이언트 식별 원리를 확인하였다.
-
-## 6. Result
+## 6. 구축 결과
 
 - VLAN별 DHCP Pool 구성 완료
 - 직원용 PC 5대의 IP 자동 할당 성공
