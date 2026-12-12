@@ -67,18 +67,13 @@
 - 해결: 잘못된 정적 경로 삭제 후 정상 Next Hop(10.0.0.2) 설정
 - 결과: 정적 경로 재등록 및 통신 복구 확인
 
-## 6. 검증 명령어
+### 검증 명령어
+```
+show ip interface brief
 
-- show ip interface brief
-- show ip route
-- show running-config
-- ping
+show ip route
 
-## 7. 학습 내용
+show running-config
 
-- Directly Connected Network와 Remote Network의 차이
-- Static Route 및 Next Hop의 동작 원리
-- 요청 경로와 응답 경로 확보의 필요성
-- Route Summarization 및 Longest Prefix Match
-- 장비 설정과 실제 라우팅 테이블의 차이
-- 단계적 네트워크 장애 원인 분석 및 복구
+ping
+```
