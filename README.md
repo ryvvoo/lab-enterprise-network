@@ -39,7 +39,7 @@ Cisco Packet Tracer 기반 기업 네트워크 설계·구축 및 장애 대응 
 - [x] Inter-VLAN Routing
 - [x] DHCP Configuration
 - [x] Static Routing & Route Summarization
-- [ ] OSPF Dynamic Routing
+- [x] OSPF Dynamic Routing
 - [ ] NAT/PAT
 - [ ] ACL
 - [ ] DNS & Server Configuration
@@ -88,10 +88,21 @@ Cisco Packet Tracer 기반 기업 네트워크 설계·구축 및 장애 대응 
 
 상세 실습 내용: [docs/static-routing.md](docs/static-routing.md)
 
+### 5. OSPF Dynamic Routing
+
+- Single-Area OSPF(Area 0)를 이용한 본사 및 지사 간 동적 라우팅 구성
+- Router ID, Wildcard Mask 및 Passive Interface 설정
+- OSPF Neighbor 상태 및 라우팅 테이블 분석
+- Administrative Distance와 Longest Prefix Match에 따른 경로 선택 검증
+- Static Routing에서 Dynamic Routing으로 전환
+- 링크 단절 및 복구에 따른 OSPF 경로 변화 검증
+
+상세 실습 내용: [docs/ospf-routing.md](docs/ospf-routing.md)
+
 ## 주요 실습 결과
 
 - VLAN 기반 부서별 네트워크 분리 및 부서 간 통신 구현
 - DHCP 기반 단말 IP 주소 자동 할당 구현
-- Static Routing 기반 본사·지사 간 양방향 통신 구현
-- Route Summarization 적용을 통한 BR-R1의 정적 경로 수 75% 감소
+- Static Routing 기반 본사-지사 간 양방향 통신 구현
+- OSPF를 이용한 본사-지사 간 동적 라우팅 구성
 - 네트워크 설정 오류 및 경로 누락에 대한 장애 재현·분석·복구
