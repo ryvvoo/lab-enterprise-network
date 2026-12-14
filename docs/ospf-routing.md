@@ -86,7 +86,7 @@ Neighbor ID     Pri   State       Dead Time   Address     Interface
 기존 Static Route를 유지한 상태에서 OSPF를 설정하고, 각 라우터의 경로 선택 결과 비교
 
 
-### 5.1. Administrative Distance
+### 1) Administrative Distance
 
 HQ-R1에서 지사 네트워크에 대한 경로 조회
 
@@ -107,7 +107,7 @@ Static Route와 OSPF Route의 목적지 프리픽스가 동일하므로 Administ
 | OSPF | 192.168.20.0/24 | 110 |
 
 
-### 5.2. Longest Prefix Match
+### 2) Longest Prefix Match
 
 BR-R1에서는 기존 정적 요약 경로와 OSPF로 학습한 세부 경로가 라우팅 테이블에 함께 등록됨
 
