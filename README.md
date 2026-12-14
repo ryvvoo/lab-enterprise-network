@@ -8,7 +8,7 @@ Cisco Packet Tracer 기반 기업 네트워크 설계·구축 및 장애 대응 
 
 ## Network Topology
 
-![Network Topology](images/hq-br-topology.png)
+![Network Topology](images/topology-1215.png)
 
 ## 프로젝트 목표
 
