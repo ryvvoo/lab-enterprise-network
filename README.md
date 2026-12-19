@@ -8,7 +8,7 @@ Cisco Packet Tracer 기반 기업 네트워크 설계·구축 및 장애 대응 
 
 ## Network Topology
 
-![Network Topology](images/topology-1215.png)
+![Network Topology](images/topology-1219.png)
 
 ## 프로젝트 목표
 
@@ -108,7 +108,7 @@ Cisco Packet Tracer 기반 기업 네트워크 설계·구축 및 장애 대응 
 
 상세 실습 내용: [`docs/acl.md`](docs/acl.md) 참고
 
-### NAT / PAT
+### 7. NAT / PAT
 
 - ISP 라우터 및 외부 서버를 활용한 외부 네트워크 구성
 - Default Route 설정 및 OSPF 기반 경로 전파
