@@ -40,8 +40,8 @@ Cisco Packet Tracer 기반 기업 네트워크 설계·구축 및 장애 대응 
 - [x] DHCP Configuration
 - [x] Static Routing & Route Summarization
 - [x] OSPF Dynamic Routing
-- [ ] NAT/PAT
-- [ ] ACL
+- [x] ACL
+- [x] NAT/PAT
 - [ ] DNS & Server Configuration
 - [ ] Integrated Network Troubleshooting
 
@@ -99,10 +99,32 @@ Cisco Packet Tracer 기반 기업 네트워크 설계·구축 및 장애 대응 
 
 상세 실습 내용: [docs/ospf-routing.md](docs/ospf-routing.md)
 
+### 6. ACL (Access Control List)
+
+- Extended ACL을 이용한 부서별 네트워크 접근 제어
+- Sales 네트워크의 Server 네트워크 접근 차단
+- 출발지 인터페이스에 Inbound ACL 적용
+- Ping 테스트 및 ACL 매칭 횟수를 통한 정책 검증
+
+상세 실습 내용: [`docs/acl.md`](docs/acl.md) 참고
+
+### NAT / PAT
+
+- ISP 라우터 및 외부 서버를 활용한 외부 네트워크 구성
+- Default Route 설정 및 OSPF 기반 경로 전파
+- NAT Overload를 통한 본사/지사의 외부 IP 주소 공유
+- 외부 통신 테스트 및 NAT 변환 상태 검증
+
+상세 실습 내용: [`docs/nat-pat.md`](docs/nat-pat.md)
+
+
 ## 주요 실습 결과
 
 - VLAN 기반 부서별 네트워크 분리 및 부서 간 통신 구현
 - DHCP 기반 단말 IP 주소 자동 할당 구현
 - Static Routing 기반 본사-지사 간 양방향 통신 구현
 - OSPF를 이용한 본사-지사 간 동적 라우팅 구성
+- Extended ACL을 활용한 부서별 네트워크 접근 제어
+- Default Route 설정 및 OSPF를 통한 외부망 경로 전파
+- NAT/PAT 기반 본사·지사 내부 단말의 외부 네트워크 통신 구현
 - 네트워크 설정 오류 및 경로 누락에 대한 장애 재현·분석·복구

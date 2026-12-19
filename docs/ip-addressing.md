@@ -44,3 +44,19 @@
 
 
 HQ-R1의 VLAN별 Sub-interface에 해당 IP 주소를 할당하고, 각 단말의 Default Gateway로 지정
+
+## 외부망
+
+| Network | Network Address | Subnet Mask |
+|---|---|---|
+| HQ-ISP Link | 203.0.113.0/30 | 255.255.255.252 |
+| External Server Network | 198.51.100.0/24 | 255.255.255.0 |
+
+| Device | Interface | IP Address |
+|---|---|---|
+| HQ-R1 | Gi0/2 | 203.0.113.1/30 |
+| ISP-R1 | Gi0/0 | 203.0.113.2/30 |
+| ISP-R1 | Gi0/1 | 198.51.100.1/24 |
+| EXT-SERVER | Fa0 | 198.51.100.10/24 |
+
+(외부 네트워크 모의 구성을 위해 문서용 IP 주소 대역 사용)
